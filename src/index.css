@@ -1,0 +1,420 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #0B0C0E;
+  --color-charcoal: #121417;
+  --color-slate-card: #181B20;
+  --color-alabaster: #F4F5F6;
+  --color-mist: #8E95A0;
+  --color-amber-gold: #C8A97E;
+  --color-sandstone: #D49A5A;
+  --color-hairline: rgba(255, 255, 255, 0.08);
+  --font-display: "Anton", "Impact", sans-serif;
+  --font-cinzel: "Cinzel", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-heritage: "Rozha One", "Cormorant Garamond", serif;
+  --font-syne: "Syne", "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #0B0C0E;
+    color: #F4F5F6;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #0B0C0E;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0B0C0E;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(200, 169, 126, 0.28);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(200, 169, 126, 0.5);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+.font-cinzel {
+  font-family: var(--font-cinzel);
+}
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+.font-heritage {
+  font-family: var(--font-heritage);
+}
+.font-syne {
+  font-family: var(--font-syne);
+}
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.film-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+  background-size: 3px 3px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ── Pulsing Map Pin & Dynamic Radar Ring ── */
+@keyframes pinPulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(2.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.9);
+    opacity: 0;
+  }
+}
+
+.pin-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pinPulse 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes radarSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.radar-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: radarSpin 16s linear infinite;
+}
+
+@keyframes radarSpinReverse {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.radar-spin-reverse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: radarSpinReverse 24s linear infinite;
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+.dash-flow {
+  animation: dashFlow 2.4s linear infinite;
+}
+
+/* ── Atmospheric Blowing Wind: Occasional Leaves & Wispy Fog ── */
+@keyframes windLeafA {
+  0% {
+    transform: translate3d(-12vw, -4vh, 0) rotate(0deg) scale(0.85);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.55;
+  }
+  30% {
+    transform: translate3d(26vw, 18vh, 0) rotate(125deg) scale(1);
+    opacity: 0.65;
+  }
+  58% {
+    transform: translate3d(62vw, 12vh, 0) rotate(260deg) scale(0.92);
+    opacity: 0.5;
+  }
+  88% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(115vw, 38vh, 0) rotate(420deg) scale(0.75);
+    opacity: 0;
+  }
+}
+
+@keyframes windLeafB {
+  0% {
+    transform: translate3d(-10vw, 12vh, 0) rotate(-30deg) scale(0.7);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.48;
+  }
+  42% {
+    transform: translate3d(38vw, -6vh, 0) rotate(180deg) scale(0.95);
+    opacity: 0.6;
+  }
+  72% {
+    transform: translate3d(76vw, 22vh, 0) rotate(320deg) scale(0.82);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(114vw, 8vh, 0) rotate(490deg) scale(0.7);
+    opacity: 0;
+  }
+}
+
+@keyframes fogDriftSlow {
+  0% {
+    transform: translate3d(-45%, 0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.34;
+  }
+  55% {
+    opacity: 0.24;
+  }
+  85% {
+    opacity: 0.14;
+  }
+  100% {
+    transform: translate3d(45%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes windStreak {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.38;
+  }
+  80% {
+    opacity: 0.18;
+  }
+  100% {
+    transform: translate3d(240%, 0, 0);
+    opacity: 0;
+  }
+}
+
+.wind-leaf-a {
+  animation: windLeafA 18s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+}
+.wind-leaf-b {
+  animation: windLeafB 23s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+}
+.fog-drift {
+  animation: fogDriftSlow 28s ease-in-out infinite;
+}
+.wind-streak {
+  animation: windStreak 11s ease-in-out infinite;
+}
+
+/* ── Magical 10-Second Hero Sideways Slide Choreography ── */
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1.03) translate3d(0%, 0%, 0);
+  }
+  100% {
+    transform: scale(1.11) translate3d(-1.6%, -0.8%, 0);
+  }
+}
+
+.animate-hero-kenburns {
+  animation: heroKenBurns 11s ease-out forwards;
+}
+
+@keyframes heroSlideInRight {
+  0% {
+    opacity: 0;
+    transform: translate3d(88px, 0, 0) scale(0.96);
+    filter: blur(12px);
+    letter-spacing: 0.08em;
+  }
+  65% {
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+    letter-spacing: -0.015em;
+  }
+}
+
+@keyframes heroSlideInLeft {
+  0% {
+    opacity: 0;
+    transform: translate3d(-88px, 0, 0) scale(0.96);
+    filter: blur(12px);
+    letter-spacing: 0.08em;
+  }
+  65% {
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+    letter-spacing: -0.015em;
+  }
+}
+
+@keyframes heroSubInRight {
+  0% {
+    opacity: 0;
+    transform: translate3d(54px, 0, 0);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0px);
+  }
+}
+
+@keyframes heroSubInLeft {
+  0% {
+    opacity: 0;
+    transform: translate3d(-54px, 0, 0);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0px);
+  }
+}
+
+@keyframes lightSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.28;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes heroProgressFill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.hero-title-in-next {
+  animation: heroSlideInRight 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-title-in-prev {
+  animation: heroSlideInLeft 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-sub-in-next {
+  animation: heroSubInRight 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-sub-in-prev {
+  animation: heroSubInLeft 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-light-sweep {
+  animation: lightSweep 1.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-progress-bar {
+  transform-origin: left center;
+  animation: heroProgressFill 10s linear forwards;
+}
+
+@keyframes portalImageIn {
+  0% {
+    transform: scale(1.06);
+    filter: blur(8px);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(1);
+    filter: blur(0px);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeUpSlow {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-portal-in {
+  animation: portalImageIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-up {
+  animation: fadeUpSlow 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin-pulse,
+  .radar-spin,
+  .radar-spin-reverse,
+  .dash-flow,
+  .wind-leaf-a,
+  .wind-leaf-b,
+  .fog-drift,
+  .wind-streak,
+  .animate-hero-kenburns,
+  .hero-title-in-next,
+  .hero-title-in-prev,
+  .hero-sub-in-next,
+  .hero-sub-in-prev,
+  .hero-light-sweep,
+  .hero-progress-bar,
+  .animate-portal-in,
+  .animate-fade-up {
+    animation: none !important;
+    transition: none !important;
+  }
+}

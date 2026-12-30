@@ -1,0 +1,8 @@
+{
+  "name": "Travel Nomad",
+  "description": "Cinematic editorial luxury and adventure travel atlas across every region of India, including full Northeast India coverage, with a scroll-driven interactive topographical map, zoom-through destination portals, curated packages, and boutique stays in INR.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
