@@ -24,11 +24,28 @@
     color: #F4F5F6;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
     background-color: #0B0C0E;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  @media (max-width: 639px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px;
+    }
   }
 
   ::-webkit-scrollbar {
@@ -45,6 +62,17 @@
   ::-webkit-scrollbar-thumb:hover {
     background: rgba(200, 169, 126, 0.5);
   }
+}
+
+.safe-pt {
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
+.safe-pb {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+.safe-px {
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
 }
 
 .font-display {

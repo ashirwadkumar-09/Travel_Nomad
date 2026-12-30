@@ -96,11 +96,11 @@ export function PackageDrawer({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-xl h-full bg-[#121417] border-l border-white/10 overflow-y-auto flex flex-col animate-fade-up"
+        className="relative w-full sm:max-w-xl h-[100dvh] bg-[#121417] border-l border-white/10 overflow-y-auto flex flex-col animate-fade-up"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top image header */}
-        <div className="relative h-64 shrink-0 overflow-hidden">
+        <div className="relative h-52 sm:h-64 shrink-0 overflow-hidden">
           <SafeImage
             src={pkg.image}
             fallbackSrc={pkg.fallbackImage}
@@ -110,12 +110,12 @@ export function PackageDrawer({
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#121417] via-[#0B0C0E]/40 to-transparent" />
 
-          <div className="absolute top-4 right-4 flex items-center gap-2">
+          <div className="absolute top-[max(1rem,env(safe-area-inset-top))] right-4 flex items-center gap-2">
             <button
               type="button"
               onClick={() => onToggleWishlist(pkg.id)}
               aria-label={isWishlisted ? 'Remove from wishlist' : 'Save to wishlist'}
-              className="w-10 h-10 flex items-center justify-center bg-[#0B0C0E]/75 backdrop-blur-md border border-white/15 text-[#F4F5F6] hover:border-[#C8A97E] transition-colors cursor-pointer"
+              className="w-11 h-11 sm:w-10 sm:h-10 flex items-center justify-center bg-[#0B0C0E]/75 backdrop-blur-md border border-white/15 text-[#F4F5F6] hover:border-[#C8A97E] transition-colors cursor-pointer"
             >
               <Heart
                 className={`w-4 h-4 ${isWishlisted ? 'fill-[#C8A97E] text-[#C8A97E]' : ''}`}
@@ -125,24 +125,24 @@ export function PackageDrawer({
               type="button"
               onClick={onClose}
               aria-label="Close drawer"
-              className="w-10 h-10 flex items-center justify-center bg-[#0B0C0E]/75 backdrop-blur-md border border-white/15 text-[#F4F5F6] hover:border-[#C8A97E] transition-colors cursor-pointer"
+              className="w-11 h-11 sm:w-10 sm:h-10 flex items-center justify-center bg-[#0B0C0E]/75 backdrop-blur-md border border-white/15 text-[#F4F5F6] hover:border-[#C8A97E] transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
-          <div className="absolute bottom-4 left-6 right-6">
+          <div className="absolute bottom-4 left-4 right-4 sm:left-6 sm:right-6">
             <div className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#C8A97E]">
               {pkg.stateName} · {pkg.duration} · Rated {pkg.rating}
             </div>
-            <h3 className="font-serif-editorial italic text-3xl text-[#F4F5F6] mt-1 leading-tight">
+            <h3 className="font-serif-editorial italic text-2xl sm:text-3xl text-[#F4F5F6] mt-1 leading-tight">
               {pkg.title}
             </h3>
           </div>
         </div>
 
         {/* Drawer body */}
-        <div className="p-6 space-y-7 flex-1">
+        <div className="px-4 py-5 sm:p-6 space-y-6 sm:space-y-7 flex-1">
           {/* Inclusions strip */}
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#8E95A0] border-b border-white/[0.08] pb-4">
             {pkg.inclusions.map((inc) => (
@@ -193,14 +193,14 @@ export function PackageDrawer({
                 <Users className="w-3.5 h-3.5 text-[#C8A97E]" />
                 Travelers
               </label>
-              <div className="flex items-center justify-between border border-white/12 bg-[#0B0C0E]/60 px-3 py-2">
+              <div className="flex items-center justify-between border border-white/12 bg-[#0B0C0E]/60 px-2 py-1">
                 <button
                   type="button"
                   onClick={() => setTravelers((n) => Math.max(1, n - 1))}
                   aria-label="Decrease travelers"
-                  className="w-8 h-8 flex items-center justify-center text-[#F4F5F6] hover:text-[#C8A97E] cursor-pointer"
+                  className="w-11 h-11 sm:w-9 sm:h-9 flex items-center justify-center text-[#F4F5F6] hover:text-[#C8A97E] cursor-pointer"
                 >
-                  <Minus className="w-3.5 h-3.5" />
+                  <Minus className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                 </button>
                 <span className="font-mono-tech text-sm text-[#F4F5F6] tabular-nums">
                   {travelers} {travelers === 1 ? 'Guest' : 'Guests'}
@@ -209,9 +209,9 @@ export function PackageDrawer({
                   type="button"
                   onClick={() => setTravelers((n) => Math.min(10, n + 1))}
                   aria-label="Increase travelers"
-                  className="w-8 h-8 flex items-center justify-center text-[#F4F5F6] hover:text-[#C8A97E] cursor-pointer"
+                  className="w-11 h-11 sm:w-9 sm:h-9 flex items-center justify-center text-[#F4F5F6] hover:text-[#C8A97E] cursor-pointer"
                 >
-                  <Plus className="w-3.5 h-3.5" />
+                  <Plus className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                 </button>
               </div>
               {travelers >= 4 && (
@@ -234,7 +234,7 @@ export function PackageDrawer({
                 type="date"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full h-[50px] border border-white/12 bg-[#0B0C0E]/60 px-3.5 font-mono-tech text-xs text-[#F4F5F6] focus:outline-none focus:border-[#C8A97E] [color-scheme:dark]"
+                className="w-full h-12 sm:h-[52px] border border-white/12 bg-[#0B0C0E]/60 px-3.5 font-mono-tech text-base sm:text-xs text-[#F4F5F6] focus:outline-none focus:border-[#C8A97E] [color-scheme:dark]"
               />
             </div>
           </div>
@@ -274,7 +274,7 @@ export function PackageDrawer({
         </div>
 
         {/* Sticky INR price recalculation footer */}
-        <div className="sticky bottom-0 border-t border-white/10 bg-[#0B0C0E]/95 backdrop-blur-md p-6 space-y-4">
+        <div className="sticky bottom-0 border-t border-white/10 bg-[#0B0C0E]/95 backdrop-blur-md px-4 pt-4 safe-pb sm:p-6 space-y-3.5 sm:space-y-4">
           <div className="space-y-1.5 text-xs">
             <div className="flex justify-between text-[#8E95A0]">
               <span>
@@ -290,7 +290,7 @@ export function PackageDrawer({
             )}
             <div className="flex justify-between items-baseline pt-2 border-t border-white/[0.08]">
               <span className="text-[#F4F5F6] font-medium">Total (Transparent INR)</span>
-              <span className="font-mono-tech text-2xl font-medium text-[#C8A97E] tabular-nums">
+              <span className="font-mono-tech text-xl sm:text-2xl font-medium text-[#C8A97E] tabular-nums">
                 {formatINR(finalTotal)}
               </span>
             </div>
@@ -299,7 +299,7 @@ export function PackageDrawer({
           <button
             type="button"
             onClick={handleBook}
-            className="w-full py-3.5 px-6 bg-[#C8A97E] text-[#0B0C0E] font-mono-tech text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#D49A5A] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full min-h-[48px] py-3.5 px-6 bg-[#C8A97E] text-[#0B0C0E] font-mono-tech text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#D49A5A] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
           >
             {added ? (
               <>

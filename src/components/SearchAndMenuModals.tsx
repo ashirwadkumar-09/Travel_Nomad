@@ -23,11 +23,16 @@ export function SearchModal({ onClose, onSelectState, onSelectPackage }: SearchM
   const [query, setQuery] = useState('');
 
   useEffect(() => {
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+    };
   }, [onClose]);
 
   const results = useMemo(() => {
@@ -53,37 +58,37 @@ export function SearchModal({ onClose, onSelectState, onSelectPackage }: SearchM
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#0B0C0E]/85 backdrop-blur-md flex items-start justify-center pt-16 sm:pt-24 px-4"
+      className="fixed inset-0 z-50 bg-[#0B0C0E]/85 backdrop-blur-md flex items-start justify-center pt-[max(0.75rem,env(safe-area-inset-top))] sm:pt-20 px-3 sm:px-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="Search destinations and packages"
     >
       <div
-        className="w-full max-w-2xl bg-[#121417] border border-white/12 overflow-hidden animate-fade-up"
+        className="w-full max-w-2xl max-h-[92dvh] flex flex-col bg-[#121417] border border-white/12 overflow-hidden animate-fade-up"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 px-5 py-4 border-b border-white/[0.08]">
+        <div className="flex items-center gap-2.5 sm:gap-3 px-4 sm:px-5 py-3 sm:py-4 border-b border-white/[0.08] shrink-0">
           <Search className="w-4 h-4 text-[#C8A97E] shrink-0" />
           <input
             autoFocus
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search states, Northeast spots, Tawang, Dawki, Hampi..."
-            className="w-full bg-transparent text-sm text-[#F4F5F6] placeholder-[#8E95A0] focus:outline-none"
+            placeholder="Search states, Tawang, Dawki, Hampi..."
+            className="w-full bg-transparent text-base sm:text-sm text-[#F4F5F6] placeholder-[#8E95A0] focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close search"
-            className="text-[#8E95A0] hover:text-[#F4F5F6] cursor-pointer"
+            className="w-10 h-10 flex items-center justify-center text-[#8E95A0] hover:text-[#F4F5F6] cursor-pointer shrink-0 -mr-1.5"
           >
-            <X className="w-4 h-4" />
+            <X className="w-5 h-5 sm:w-4 sm:h-4" />
           </button>
         </div>
 
-        <div className="max-h-[65vh] overflow-y-auto p-5 space-y-6">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-6">
           <div>
             <div className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#8E95A0] mb-3">
               States & Regions
@@ -97,7 +102,7 @@ export function SearchModal({ onClose, onSelectState, onSelectPackage }: SearchM
                     onSelectState(s);
                     onClose();
                   }}
-                  className="flex items-center justify-between gap-3 p-2.5 border border-white/[0.06] bg-[#181B20]/70 hover:border-[#C8A97E] text-left transition-colors cursor-pointer"
+                  className="min-h-[48px] flex items-center justify-between gap-3 p-2.5 border border-white/[0.06] bg-[#181B20]/70 hover:border-[#C8A97E] text-left transition-colors cursor-pointer"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="w-11 h-11 overflow-hidden shrink-0">
@@ -135,7 +140,7 @@ export function SearchModal({ onClose, onSelectState, onSelectPackage }: SearchM
                       onSelectPackage(p);
                       onClose();
                     }}
-                    className="w-full flex items-center justify-between gap-4 px-3 py-2.5 border border-white/[0.06] hover:border-[#C8A97E] text-left transition-colors cursor-pointer"
+                    className="w-full min-h-[48px] flex items-center justify-between gap-4 px-3 py-2.5 border border-white/[0.06] hover:border-[#C8A97E] text-left transition-colors cursor-pointer"
                   >
                     <div>
                       <div className="text-sm text-[#F4F5F6]">{p.title}</div>
@@ -184,10 +189,10 @@ export function WishlistDrawer({ ids, onClose, onRemove, onSelectPackage }: Wish
       aria-label="Saved wishlist"
     >
       <div
-        className="w-full max-w-md h-full bg-[#121417] border-l border-white/10 flex flex-col animate-fade-up"
+        className="w-full sm:max-w-md h-[100dvh] bg-[#121417] border-l border-white/10 flex flex-col animate-fade-up"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-6 py-5 border-b border-white/[0.08]">
+        <div className="flex items-center justify-between px-5 sm:px-6 pb-4 safe-pt border-b border-white/[0.08]">
           <div>
             <div className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#C8A97E]">
               Saved Collection
@@ -198,13 +203,13 @@ export function WishlistDrawer({ ids, onClose, onRemove, onSelectPackage }: Wish
             type="button"
             onClick={onClose}
             aria-label="Close wishlist"
-            className="text-[#8E95A0] hover:text-[#F4F5F6] cursor-pointer"
+            className="w-10 h-10 flex items-center justify-center text-[#8E95A0] hover:text-[#F4F5F6] cursor-pointer -mr-2"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-6 space-y-4">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 safe-pb space-y-4">
           {savedPackages.length === 0 && savedHotels.length === 0 ? (
             <div className="py-20 text-center space-y-3">
               <Heart className="w-8 h-8 text-[#8E95A0]/40 mx-auto" strokeWidth={1.3} />
@@ -250,7 +255,7 @@ export function WishlistDrawer({ ids, onClose, onRemove, onSelectPackage }: Wish
                       <button
                         type="button"
                         onClick={() => onRemove(p.id)}
-                        className="text-xs text-[#8E95A0] hover:text-[#F4F5F6] cursor-pointer"
+                        className="min-h-[36px] px-2 -mr-2 text-xs text-[#8E95A0] hover:text-[#F4F5F6] cursor-pointer"
                       >
                         Remove
                       </button>
@@ -286,7 +291,7 @@ export function WishlistDrawer({ ids, onClose, onRemove, onSelectPackage }: Wish
                       <button
                         type="button"
                         onClick={() => onRemove(h.id)}
-                        className="text-xs text-[#8E95A0] hover:text-[#F4F5F6] cursor-pointer"
+                        className="min-h-[36px] px-2 -mr-2 text-xs text-[#8E95A0] hover:text-[#F4F5F6] cursor-pointer"
                       >
                         Remove
                       </button>
@@ -330,10 +335,10 @@ export function BagDrawer({ items, onClose, onRemove, onClear }: BagDrawerProps)
       aria-label="Expedition booking bag"
     >
       <div
-        className="w-full max-w-md h-full bg-[#121417] border-l border-white/10 flex flex-col animate-fade-up"
+        className="w-full sm:max-w-md h-[100dvh] bg-[#121417] border-l border-white/10 flex flex-col animate-fade-up"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-6 py-5 border-b border-white/[0.08]">
+        <div className="flex items-center justify-between px-5 sm:px-6 pb-4 safe-pt border-b border-white/[0.08]">
           <div>
             <div className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#C8A97E]">
               Expedition Summary
@@ -344,13 +349,13 @@ export function BagDrawer({ items, onClose, onRemove, onClear }: BagDrawerProps)
             type="button"
             onClick={onClose}
             aria-label="Close bag"
-            className="text-[#8E95A0] hover:text-[#F4F5F6] cursor-pointer"
+            className="w-10 h-10 flex items-center justify-center text-[#8E95A0] hover:text-[#F4F5F6] cursor-pointer -mr-2"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-6 space-y-4">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
           {confirmed ? (
             <div className="py-16 text-center space-y-4">
               <CheckCircle2 className="w-11 h-11 text-[#C8A97E] mx-auto" strokeWidth={1.5} />
@@ -400,7 +405,7 @@ export function BagDrawer({ items, onClose, onRemove, onClear }: BagDrawerProps)
                     type="button"
                     onClick={() => onRemove(item.id)}
                     aria-label="Remove item"
-                    className="text-[#8E95A0] hover:text-[#F4F5F6] self-start cursor-pointer"
+                    className="w-10 h-10 flex items-center justify-center text-[#8E95A0] hover:text-[#F4F5F6] self-start -mt-1.5 -mr-2 cursor-pointer shrink-0"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -417,7 +422,7 @@ export function BagDrawer({ items, onClose, onRemove, onClear }: BagDrawerProps)
         </div>
 
         {!confirmed && items.length > 0 && (
-          <div className="p-6 border-t border-white/10 bg-[#0B0C0E] space-y-4">
+          <div className="px-5 pt-4 safe-pb sm:p-6 border-t border-white/10 bg-[#0B0C0E] space-y-4">
             <div className="flex justify-between items-baseline">
               <span className="text-sm text-[#8E95A0]">Estimated Total (INR)</span>
               <span className="font-mono-tech text-2xl text-[#C8A97E] tabular-nums">
@@ -427,7 +432,7 @@ export function BagDrawer({ items, onClose, onRemove, onClear }: BagDrawerProps)
             <button
               type="button"
               onClick={handleConfirm}
-              className="w-full py-3.5 bg-[#C8A97E] text-[#0B0C0E] font-mono-tech text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#D49A5A] transition-colors cursor-pointer"
+              className="w-full min-h-[48px] py-3.5 bg-[#C8A97E] text-[#0B0C0E] font-mono-tech text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#D49A5A] transition-colors cursor-pointer"
             >
               Hold Itinerary & Request Call
             </button>
@@ -447,11 +452,16 @@ interface MenuOverlayProps {
 
 export function MenuOverlay({ onClose, onJumpSection, onJumpState }: MenuOverlayProps) {
   useEffect(() => {
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+    };
   }, [onClose]);
 
   const primaryLinks = [
@@ -465,25 +475,25 @@ export function MenuOverlay({ onClose, onJumpSection, onJumpState }: MenuOverlay
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#0B0C0E]/98 backdrop-blur-xl flex flex-col justify-between p-6 lg:p-12 overflow-y-auto animate-fade-up"
+      className="fixed inset-0 z-50 h-[100dvh] bg-[#0B0C0E]/98 backdrop-blur-xl flex flex-col justify-between px-5 sm:px-8 lg:px-12 safe-pt safe-pb overflow-y-auto animate-fade-up"
       role="dialog"
       aria-modal="true"
       aria-label="Navigation menu"
     >
-      <div className="flex items-center justify-between border-b border-white/[0.08] pb-6">
+      <div className="flex items-center justify-between border-b border-white/[0.08] pb-4 sm:pb-6">
         <BrandWordmark size="sm" />
         <button
           type="button"
           onClick={onClose}
-          className="inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-[0.18em] text-[#F4F5F6] hover:text-[#C8A97E] cursor-pointer"
+          className="min-h-[44px] px-2 -mr-2 inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-[0.18em] text-[#F4F5F6] hover:text-[#C8A97E] cursor-pointer"
         >
           Close
           <X className="w-4 h-4" />
         </button>
       </div>
 
-      <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-12 py-12">
-        <nav className="lg:col-span-7 space-y-3">
+      <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-10 lg:gap-12 py-8 sm:py-12">
+        <nav className="lg:col-span-7 space-y-2 sm:space-y-3">
           {primaryLinks.map((link, idx) => (
             <button
               key={link.id}
@@ -492,23 +502,23 @@ export function MenuOverlay({ onClose, onJumpSection, onJumpState }: MenuOverlay
                 onJumpSection(link.id);
                 onClose();
               }}
-              className="group flex items-baseline gap-4 w-full text-left py-2 border-b border-white/[0.06] cursor-pointer"
+              className="group flex items-baseline gap-4 w-full text-left py-2.5 sm:py-2 border-b border-white/[0.06] cursor-pointer"
             >
               <span className="font-mono-tech text-xs text-[#C8A97E]">
                 0{idx + 1}
               </span>
-              <span className="font-display text-3xl sm:text-5xl uppercase tracking-tight text-[#F4F5F6] group-hover:text-[#C8A97E] transition-colors">
+              <span className="font-display text-2xl sm:text-4xl lg:text-5xl uppercase tracking-tight text-[#F4F5F6] group-hover:text-[#C8A97E] transition-colors">
                 {link.label}
               </span>
             </button>
           ))}
         </nav>
 
-        <div className="lg:col-span-5 space-y-6">
+        <div className="lg:col-span-5 space-y-5 sm:space-y-6">
           <div className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#C8A97E]">
             Direct State Jump
           </div>
-          <div className="grid grid-cols-2 gap-x-6 gap-y-2.5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-x-4 gap-y-1.5">
             {STATE_CHAPTERS.map((st) => (
               <button
                 key={st.id}
@@ -517,7 +527,7 @@ export function MenuOverlay({ onClose, onJumpSection, onJumpState }: MenuOverlay
                   onJumpState(st.id);
                   onClose();
                 }}
-                className="text-left text-sm text-[#8E95A0] hover:text-[#F4F5F6] transition-colors cursor-pointer"
+                className="text-left py-1.5 text-sm text-[#8E95A0] hover:text-[#F4F5F6] transition-colors cursor-pointer"
               >
                 {st.name}
               </button>

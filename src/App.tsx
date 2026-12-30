@@ -194,7 +194,7 @@ export default function App() {
             : 'bg-gradient-to-b from-[#0B0C0E]/85 to-transparent border-b border-transparent'
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-5 lg:px-10 h-16 sm:h-[72px] flex items-center justify-between gap-6">
+        <div className="max-w-[1440px] mx-auto px-3.5 sm:px-5 lg:px-10 h-[calc(3.75rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] sm:h-[calc(4.5rem+env(safe-area-inset-top))] flex items-center justify-between gap-2 sm:gap-6">
           {/* Left: Basgira-styled Travel Nomad wordmark */}
           <button
             type="button"
@@ -202,7 +202,9 @@ export default function App() {
             className="shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C8A97E]"
             aria-label="Travel Nomad home"
           >
-            <BrandWordmark size="sm" />
+            <div className="scale-90 origin-left sm:scale-100">
+              <BrandWordmark size="sm" />
+            </div>
           </button>
 
           {/* Center: Clean single-line links */}
@@ -223,25 +225,25 @@ export default function App() {
           </nav>
 
           {/* Right: Search, Wishlist counter, Bag counter, Menu */}
-          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-3 shrink-0">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search destinations"
-              className="w-9 h-9 flex items-center justify-center text-[#F4F5F6]/85 hover:text-[#C8A97E] transition-colors cursor-pointer"
+              className="w-10 h-10 flex items-center justify-center text-[#F4F5F6]/85 hover:text-[#C8A97E] transition-colors cursor-pointer"
             >
-              <Search className="w-4 h-4" strokeWidth={1.6} />
+              <Search className="w-[18px] h-[18px] sm:w-4 sm:h-4" strokeWidth={1.6} />
             </button>
 
             <button
               type="button"
               onClick={() => setWishlistOpen(true)}
               aria-label={`Open wishlist (${wishlist.length} saved)`}
-              className="relative w-9 h-9 flex items-center justify-center text-[#F4F5F6]/85 hover:text-[#C8A97E] transition-colors cursor-pointer"
+              className="relative w-10 h-10 flex items-center justify-center text-[#F4F5F6]/85 hover:text-[#C8A97E] transition-colors cursor-pointer"
             >
-              <Heart className="w-4 h-4" strokeWidth={1.6} />
+              <Heart className="w-[18px] h-[18px] sm:w-4 sm:h-4" strokeWidth={1.6} />
               {wishlist.length > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 bg-[#C8A97E] text-[#0B0C0E] font-mono-tech text-[9px] font-semibold flex items-center justify-center tabular-nums">
+                <span className="absolute top-0.5 right-0.5 min-w-[16px] h-4 px-1 bg-[#C8A97E] text-[#0B0C0E] font-mono-tech text-[9px] font-semibold flex items-center justify-center tabular-nums">
                   {wishlist.length}
                 </span>
               )}
@@ -251,11 +253,11 @@ export default function App() {
               type="button"
               onClick={() => setBagOpen(true)}
               aria-label={`Open booking bag (${bag.length} items)`}
-              className="relative w-9 h-9 flex items-center justify-center text-[#F4F5F6]/85 hover:text-[#C8A97E] transition-colors cursor-pointer"
+              className="relative w-10 h-10 flex items-center justify-center text-[#F4F5F6]/85 hover:text-[#C8A97E] transition-colors cursor-pointer"
             >
-              <ShoppingBag className="w-4 h-4" strokeWidth={1.6} />
+              <ShoppingBag className="w-[18px] h-[18px] sm:w-4 sm:h-4" strokeWidth={1.6} />
               {bag.length > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 bg-[#F4F5F6] text-[#0B0C0E] font-mono-tech text-[9px] font-semibold flex items-center justify-center tabular-nums">
+                <span className="absolute top-0.5 right-0.5 min-w-[16px] h-4 px-1 bg-[#F4F5F6] text-[#0B0C0E] font-mono-tech text-[9px] font-semibold flex items-center justify-center tabular-nums">
                   {bag.length}
                 </span>
               )}
@@ -265,10 +267,10 @@ export default function App() {
               type="button"
               onClick={() => setMenuOpen(true)}
               aria-label="Open full navigation menu"
-              className="inline-flex items-center gap-2 pl-2 border-l border-white/15 font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#F4F5F6] hover:text-[#C8A97E] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="min-h-[40px] inline-flex items-center gap-2 pl-2.5 sm:pl-3 border-l border-white/15 font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#F4F5F6] hover:text-[#C8A97E] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <span className="hidden sm:inline">Menu</span>
-              <Menu className="w-4 h-4" strokeWidth={1.6} />
+              <Menu className="w-[18px] h-[18px] sm:w-4 sm:h-4" strokeWidth={1.6} />
             </button>
           </div>
         </div>
@@ -283,24 +285,24 @@ export default function App() {
       {/* ── 3. EXPLORE OUR WORLD (Horizontal 5-Category Strip — Kaelon Style) ── */}
       <section
         id="categories"
-        className="bg-[#0B0C0E] border-t border-white/[0.08] py-20 scroll-mt-16"
+        className="bg-[#0B0C0E] border-t border-white/[0.08] py-16 sm:py-20 scroll-mt-16"
       >
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-10 space-y-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8 sm:space-y-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4">
             <div>
               <div className="font-cinzel text-[11px] uppercase tracking-[0.28em] text-[#C8A97E] mb-2">
                 Curated Circuits
               </div>
-              <h2 className="font-display text-4xl sm:text-5xl tracking-tight text-[#F4F5F6] uppercase">
+              <h2 className="font-display text-3xl sm:text-5xl tracking-tight text-[#F4F5F6] uppercase">
                 Explore Our World
               </h2>
             </div>
-            <p className="font-serif-editorial italic text-lg text-[#8E95A0]">
-              Choose your terrain across 20+ Indian states & UTs
+            <p className="font-serif-editorial italic text-base sm:text-lg text-[#8E95A0]">
+              Swipe terrains across 20+ Indian states & UTs
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div className="flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-3.5 -mx-4 px-4 pb-2 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 sm:gap-4 sm:overflow-visible">
             {CATEGORY_STRIP.map((cat) => (
               <button
                 key={cat.index}
@@ -309,7 +311,7 @@ export default function App() {
                   setActiveFilter(cat.filterKey as PackageFilter);
                   handleJumpSection('packages');
                 }}
-                className="group relative border border-white/[0.08] bg-[#121417] hover:border-[#C8A97E]/65 transition-all duration-300 flex flex-col text-left overflow-hidden cursor-pointer"
+                className="group relative min-w-[72vw] max-w-[260px] snap-start shrink-0 sm:min-w-0 sm:max-w-none border border-white/[0.08] bg-[#121417] hover:border-[#C8A97E]/65 transition-all duration-300 flex flex-col text-left overflow-hidden cursor-pointer"
               >
                 <div className="p-5 pb-4 flex-1 flex flex-col justify-between gap-4">
                   <div className="flex items-start justify-between gap-2">
@@ -350,19 +352,19 @@ export default function App() {
       {/* ── 5. CURATED TRAVEL PACKAGES GRID & FILTER ── */}
       <section
         id="packages"
-        className="bg-[#121417] border-t border-white/[0.08] py-24 scroll-mt-16"
+        className="bg-[#121417] border-t border-white/[0.08] py-16 sm:py-24 scroll-mt-16"
       >
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-10 space-y-12">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-9 sm:space-y-12">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-8">
             <div className="max-w-2xl">
-              <div className="font-cinzel text-[11px] uppercase tracking-[0.28em] text-[#C8A97E] mb-3">
+              <div className="font-cinzel text-[11px] uppercase tracking-[0.28em] text-[#C8A97E] mb-2.5 sm:mb-3">
                 Transparent INR Expeditions
               </div>
-              <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[#F4F5F6] uppercase leading-[0.95]">
+              <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl tracking-tight text-[#F4F5F6] uppercase leading-[0.95]">
                 Curated Travel Packages
               </h2>
-              <p className="font-serif-editorial italic text-xl text-[#8E95A0] mt-2">
-                Click any journey to customize guest count, travel dates, and stay tier with live pricing.
+              <p className="font-serif-editorial italic text-lg sm:text-xl text-[#8E95A0] mt-2">
+                Tap any journey to customize guest count, travel dates, and stay tier with live pricing.
               </p>
             </div>
 
@@ -370,7 +372,7 @@ export default function App() {
             <div
               role="tablist"
               aria-label="Filter packages by region"
-              className="flex flex-wrap items-center gap-1.5 border border-white/[0.08] bg-[#0B0C0E] p-1.5"
+              className="flex flex-nowrap overflow-x-auto no-scrollbar snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap items-center gap-1.5 sm:border sm:border-white/[0.08] sm:bg-[#0B0C0E] p-1 sm:p-1.5"
             >
               {PACKAGE_FILTERS.map((f) => {
                 const active = activeFilter === f.id;
@@ -381,10 +383,10 @@ export default function App() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveFilter(f.id)}
-                    className={`px-3.5 py-2 font-mono-tech text-[11px] uppercase tracking-[0.12em] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`min-h-[40px] snap-start px-3.5 py-2 font-mono-tech text-[11px] uppercase tracking-[0.12em] transition-colors whitespace-nowrap shrink-0 cursor-pointer border sm:border-0 ${
                       active
-                        ? 'bg-[#C8A97E] text-[#0B0C0E] font-medium'
-                        : 'text-[#8E95A0] hover:text-[#F4F5F6]'
+                        ? 'bg-[#C8A97E] border-[#C8A97E] text-[#0B0C0E] font-medium'
+                        : 'bg-[#0B0C0E] sm:bg-transparent border-white/[0.1] text-[#8E95A0] hover:text-[#F4F5F6]'
                     }`}
                   >
                     {f.label}
@@ -394,7 +396,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
             {filteredPackages.map((pkg) => {
               const saved = wishlist.includes(pkg.id);
               return (
@@ -423,7 +425,7 @@ export default function App() {
                       type="button"
                       onClick={() => toggleWishlist(pkg.id)}
                       aria-label={saved ? 'Remove from wishlist' : 'Save package to wishlist'}
-                      className="absolute top-3 right-3 w-9 h-9 flex items-center justify-center bg-[#0B0C0E]/75 backdrop-blur-md border border-white/12 text-[#F4F5F6] hover:border-[#C8A97E] transition-colors cursor-pointer"
+                      className="absolute top-3 right-3 w-10 h-10 flex items-center justify-center bg-[#0B0C0E]/75 backdrop-blur-md border border-white/12 text-[#F4F5F6] hover:border-[#C8A97E] transition-colors cursor-pointer"
                     >
                       <Heart
                         className={`w-4 h-4 ${saved ? 'fill-[#C8A97E] text-[#C8A97E]' : ''}`}
@@ -461,7 +463,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => setDrawerPkg(pkg)}
-                        className="inline-flex items-center gap-1.5 px-3 py-2 border border-white/15 font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#F4F5F6] hover:border-[#C8A97E] hover:text-[#C8A97E] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                        className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 border border-white/15 font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#F4F5F6] hover:border-[#C8A97E] hover:text-[#C8A97E] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                       >
                         Customize
                         <ArrowUpRight className="w-3.5 h-3.5" />
@@ -478,24 +480,24 @@ export default function App() {
       {/* ── 6. HANDPICKED BOUTIQUE HOTELS & STAYS ── */}
       <section
         id="hotels"
-        className="bg-[#0B0C0E] border-t border-white/[0.08] py-24 scroll-mt-16"
+        className="bg-[#0B0C0E] border-t border-white/[0.08] py-16 sm:py-24 scroll-mt-16"
       >
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-10 space-y-12">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-9 sm:space-y-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6">
             <div>
-              <div className="font-cinzel text-[11px] uppercase tracking-[0.28em] text-[#C8A97E] mb-3">
+              <div className="font-cinzel text-[11px] uppercase tracking-[0.28em] text-[#C8A97E] mb-2.5 sm:mb-3">
                 Architect-Designed Retreats
               </div>
-              <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[#F4F5F6] uppercase leading-[0.95]">
+              <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl tracking-tight text-[#F4F5F6] uppercase leading-[0.95]">
                 Boutique Hotels & Stays
               </h2>
             </div>
-            <p className="font-serif-editorial italic text-xl text-[#8E95A0] max-w-md">
+            <p className="font-serif-editorial italic text-lg sm:text-xl text-[#8E95A0] max-w-md">
               Six intimate sanctuaries chosen for architecture, quiet landscapes, and genuine regional warmth.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {BOUTIQUE_HOTELS.map((hotel) => {
               const saved = wishlist.includes(hotel.id);
               const linkedPkg =
@@ -519,7 +521,7 @@ export default function App() {
                       type="button"
                       onClick={() => toggleWishlist(hotel.id)}
                       aria-label={saved ? 'Remove hotel from wishlist' : 'Save hotel to wishlist'}
-                      className="absolute top-3.5 right-3.5 w-9 h-9 flex items-center justify-center bg-[#0B0C0E]/75 backdrop-blur-md border border-white/12 text-[#F4F5F6] hover:border-[#C8A97E] cursor-pointer"
+                      className="absolute top-3.5 right-3.5 w-10 h-10 flex items-center justify-center bg-[#0B0C0E]/75 backdrop-blur-md border border-white/12 text-[#F4F5F6] hover:border-[#C8A97E] cursor-pointer"
                     >
                       <Heart
                         className={`w-4 h-4 ${saved ? 'fill-[#C8A97E] text-[#C8A97E]' : ''}`}
@@ -562,7 +564,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => setDrawerPkg(linkedPkg)}
-                        className="text-xs font-mono-tech uppercase tracking-[0.14em] text-[#F4F5F6] hover:text-[#C8A97E] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                        className="min-h-[40px] text-xs font-mono-tech uppercase tracking-[0.14em] text-[#F4F5F6] hover:text-[#C8A97E] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                       >
                         Pair With Trip
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -588,7 +590,7 @@ export default function App() {
         {/* Atmospheric top newsletter band (Kaelon style) */}
         <div className="relative border-b border-white/[0.08]">
           <div className="max-w-[1440px] mx-auto grid lg:grid-cols-12">
-            <div className="lg:col-span-7 relative p-8 sm:p-12 lg:p-16 overflow-hidden border-b lg:border-b-0 lg:border-r border-white/[0.08]">
+            <div className="lg:col-span-7 relative p-6 sm:p-10 lg:p-16 overflow-hidden border-b lg:border-b-0 lg:border-r border-white/[0.08]">
               <SafeImage
                 src={STATE_CHAPTERS[12].image}
                 fallbackSrc={STATE_CHAPTERS[12].fallbackImage}
@@ -601,7 +603,7 @@ export default function App() {
                 <div className="font-cinzel text-[11px] uppercase tracking-[0.28em] text-[#C8A97E]">
                   Seasonal Dispatches
                 </div>
-                <h2 className="font-display text-4xl sm:text-5xl uppercase tracking-tight text-[#F4F5F6]">
+                <h2 className="font-display text-3xl sm:text-5xl uppercase tracking-tight text-[#F4F5F6]">
                   Join the Nomads
                 </h2>
                 <p className="text-sm text-[#8E95A0] leading-relaxed">
@@ -610,7 +612,7 @@ export default function App() {
 
                 {subscribed ? (
                   <div className="inline-flex items-center gap-2.5 px-4 py-3 border border-[#C8A97E]/50 bg-[#121417]/80 text-sm text-[#C8A97E]">
-                    <Check className="w-4 h-4" />
+                    <Check className="w-4 h-4 shrink-0" />
                     You are on the Travel Nomad dispatch list.
                   </div>
                 ) : (
@@ -621,11 +623,11 @@ export default function App() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="E-mail address"
-                      className="flex-1 h-12 px-4 bg-[#121417]/85 border border-white/15 text-sm text-[#F4F5F6] placeholder-[#8E95A0] focus:outline-none focus:border-[#C8A97E]"
+                      className="flex-1 h-12 px-4 bg-[#121417]/85 border border-white/15 text-base sm:text-sm text-[#F4F5F6] placeholder-[#8E95A0] focus:outline-none focus:border-[#C8A97E]"
                     />
                     <button
                       type="submit"
-                      className="h-12 px-6 bg-[#C8A97E] text-[#0B0C0E] font-mono-tech text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#D49A5A] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+                      className="h-12 min-h-[48px] px-6 bg-[#C8A97E] text-[#0B0C0E] font-mono-tech text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#D49A5A] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
                     >
                       Subscribe
                       <ArrowRight className="w-4 h-4" />
@@ -635,7 +637,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 p-8 sm:p-12 lg:p-16 grid sm:grid-cols-2 lg:grid-cols-1 gap-7 bg-[#0E1014]">
+            <div className="lg:col-span-5 p-6 sm:p-10 lg:p-16 grid sm:grid-cols-2 lg:grid-cols-1 gap-6 sm:gap-7 bg-[#0E1014]">
               <div className="flex items-start gap-4">
                 <ShieldCheck className="w-5 h-5 text-[#C8A97E] shrink-0 mt-0.5" strokeWidth={1.4} />
                 <div>
@@ -674,8 +676,8 @@ export default function App() {
         </div>
 
         {/* Bottom links & brand bar */}
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-10 py-12 flex flex-col gap-10">
-          <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-10">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-10 sm:pt-12 pb-[max(2.5rem,env(safe-area-inset-bottom))] flex flex-col gap-9 sm:gap-10">
+          <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-9 sm:gap-10">
             <div className="space-y-3 max-w-xs">
               <BrandWordmark size="md" />
               <p className="text-xs text-[#8E95A0] leading-relaxed">
@@ -683,9 +685,9 @@ export default function App() {
               </p>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 text-xs">
-              <div className="space-y-2.5">
-                <div className="font-cinzel text-[11px] uppercase tracking-[0.2em] text-[#C8A97E]">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8 text-xs">
+              <div className="space-y-1.5">
+                <div className="font-cinzel text-[11px] uppercase tracking-[0.2em] text-[#C8A97E] pb-1">
                   North
                 </div>
                 {['ladakh', 'himachal', 'uttarakhand', 'kashmir'].map((id) => {
@@ -695,15 +697,15 @@ export default function App() {
                       key={id}
                       type="button"
                       onClick={() => handleJumpState(id)}
-                      className="block text-[#8E95A0] hover:text-[#F4F5F6] transition-colors cursor-pointer"
+                      className="block py-1 text-left text-[#8E95A0] hover:text-[#F4F5F6] transition-colors cursor-pointer"
                     >
                       {st.name}
                     </button>
                   );
                 })}
               </div>
-              <div className="space-y-2.5">
-                <div className="font-cinzel text-[11px] uppercase tracking-[0.2em] text-[#C8A97E]">
+              <div className="space-y-1.5">
+                <div className="font-cinzel text-[11px] uppercase tracking-[0.2em] text-[#C8A97E] pb-1">
                   West & Central
                 </div>
                 {['rajasthan', 'goa', 'gujarat', 'madhya-pradesh'].map((id) => {
@@ -713,15 +715,15 @@ export default function App() {
                       key={id}
                       type="button"
                       onClick={() => handleJumpState(id)}
-                      className="block text-[#8E95A0] hover:text-[#F4F5F6] transition-colors cursor-pointer"
+                      className="block py-1 text-left text-[#8E95A0] hover:text-[#F4F5F6] transition-colors cursor-pointer"
                     >
                       {st.name}
                     </button>
                   );
                 })}
               </div>
-              <div className="space-y-2.5">
-                <div className="font-cinzel text-[11px] uppercase tracking-[0.2em] text-[#C8A97E]">
+              <div className="space-y-1.5">
+                <div className="font-cinzel text-[11px] uppercase tracking-[0.2em] text-[#C8A97E] pb-1">
                   South
                 </div>
                 {['kerala', 'karnataka', 'tamil-nadu'].map((id) => {
@@ -731,15 +733,15 @@ export default function App() {
                       key={id}
                       type="button"
                       onClick={() => handleJumpState(id)}
-                      className="block text-[#8E95A0] hover:text-[#F4F5F6] transition-colors cursor-pointer"
+                      className="block py-1 text-left text-[#8E95A0] hover:text-[#F4F5F6] transition-colors cursor-pointer"
                     >
                       {st.name}
                     </button>
                   );
                 })}
               </div>
-              <div className="space-y-2.5">
-                <div className="font-cinzel text-[11px] uppercase tracking-[0.2em] text-[#C8A97E]">
+              <div className="space-y-1.5">
+                <div className="font-cinzel text-[11px] uppercase tracking-[0.2em] text-[#C8A97E] pb-1">
                   Northeast
                 </div>
                 {['meghalaya', 'arunachal', 'sikkim', 'assam', 'nagaland', 'manipur-mizoram'].map(
@@ -750,7 +752,7 @@ export default function App() {
                         key={id}
                         type="button"
                         onClick={() => handleJumpState(id)}
-                        className="block text-[#8E95A0] hover:text-[#F4F5F6] transition-colors cursor-pointer"
+                        className="block py-1 text-left text-[#8E95A0] hover:text-[#F4F5F6] transition-colors cursor-pointer"
                       >
                         {st.name}
                       </button>
@@ -828,7 +830,7 @@ export default function App() {
       {toast && (
         <div
           role="status"
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-5 py-2.5 bg-[#181B20] border border-[#C8A97E]/50 text-xs font-mono-tech uppercase tracking-[0.14em] text-[#F4F5F6] shadow-2xl animate-fade-up"
+          className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-[60] max-w-[calc(100vw-2rem)] px-5 py-2.5 bg-[#181B20] border border-[#C8A97E]/50 text-xs font-mono-tech uppercase tracking-[0.14em] text-[#F4F5F6] text-center shadow-2xl animate-fade-up"
         >
           {toast}
         </div>

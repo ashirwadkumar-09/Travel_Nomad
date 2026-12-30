@@ -141,13 +141,13 @@ export function IndiaMapAtlas({
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,rgba(212,154,90,0.17),transparent_60%)]" />
 
       {/* Top HUD inside map */}
-      <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 px-5 sm:px-6 py-4 border-b border-white/[0.08] bg-[#0B0C0E]/82 backdrop-blur-md">
+      <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 px-3.5 sm:px-6 py-3 sm:py-4 border-b border-white/[0.08] bg-[#0B0C0E]/82 backdrop-blur-md">
         <div className="min-w-0">
-          <div className="font-cinzel text-[10px] sm:text-[11px] tracking-[0.22em] uppercase text-[#C8A97E] font-medium">
-            Official Full Map of India · {activeState.regionLabel}
+          <div className="font-cinzel text-[9.5px] sm:text-[11px] tracking-[0.18em] sm:tracking-[0.22em] uppercase text-[#C8A97E] font-medium truncate">
+            Official Map of India · {activeState.regionLabel}
           </div>
-          <div className="flex items-baseline gap-3 mt-0.5">
-            <span className="font-display text-2xl sm:text-3xl tracking-tight text-[#F4F5F6] uppercase truncate">
+          <div className="flex items-baseline gap-2.5 mt-0.5">
+            <span className="font-display text-xl sm:text-3xl tracking-tight text-[#F4F5F6] uppercase truncate">
               {activeState.name}
             </span>
             <span className="hidden sm:inline font-mono-tech text-xs text-[#8E95A0] tabular-nums">
@@ -155,11 +155,11 @@ export function IndiaMapAtlas({
             </span>
           </div>
         </div>
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 overflow-x-auto no-scrollbar">
           <button
             type="button"
             onClick={() => setAutoTour((v) => !v)}
-            className={`inline-flex items-center gap-1.5 px-3 py-2 text-[11px] font-mono-tech uppercase tracking-[0.14em] border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3 min-h-[38px] sm:min-h-0 sm:py-2 text-[10.5px] sm:text-[11px] font-mono-tech uppercase tracking-[0.12em] sm:tracking-[0.14em] border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               autoTour
                 ? 'border-[#C8A97E] bg-[#C8A97E] text-[#0B0C0E] font-semibold'
                 : 'border-white/15 text-[#F4F5F6] hover:border-[#C8A97E] hover:text-[#C8A97E]'
@@ -174,23 +174,23 @@ export function IndiaMapAtlas({
               setAutoTour(false);
               setOverviewMode((v) => !v);
             }}
-            className="px-3 py-2 text-[11px] font-mono-tech uppercase tracking-[0.14em] border border-white/15 text-[#F4F5F6] hover:border-[#C8A97E] hover:text-[#C8A97E] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="px-3 min-h-[38px] sm:min-h-0 sm:py-2 text-[10.5px] sm:text-[11px] font-mono-tech uppercase tracking-[0.12em] sm:tracking-[0.14em] border border-white/15 text-[#F4F5F6] hover:border-[#C8A97E] hover:text-[#C8A97E] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             {overviewMode ? 'Focus' : 'Full India'}
           </button>
           <button
             type="button"
             onClick={() => onOpenPortal(activeState)}
-            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-[11px] font-mono-tech uppercase tracking-[0.14em] bg-[#C8A97E] text-[#0B0C0E] font-semibold hover:bg-[#D49A5A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1 px-3 sm:px-3.5 min-h-[38px] sm:min-h-0 sm:py-2 text-[10.5px] sm:text-[11px] font-mono-tech uppercase tracking-[0.12em] sm:tracking-[0.14em] bg-[#C8A97E] text-[#0B0C0E] font-semibold hover:bg-[#D49A5A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             Enter
-            <ArrowUpRight className="w-4 h-4" />
+            <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </button>
         </div>
       </div>
 
       {/* Interactive Dynamic SVG Map Viewport */}
-      <div className="relative flex-1 min-h-[440px] overflow-hidden select-none">
+      <div className="relative flex-1 min-h-[290px] sm:min-h-[390px] lg:min-h-[440px] overflow-hidden select-none">
         <div
           className="absolute inset-0 flex items-center justify-center will-change-transform"
           style={{
@@ -555,23 +555,23 @@ export function IndiaMapAtlas({
         {/* Dynamic floating watermark label */}
         <div
           key={`lbl-${activeState.id}`}
-          className="pointer-events-none absolute top-4 left-5 z-10 max-w-[65%] animate-fade-up"
+          className="pointer-events-none absolute top-3 left-3.5 sm:top-4 sm:left-5 z-10 max-w-[65%] animate-fade-up"
         >
-          <div className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#C8A97E]">
-            <Compass className="w-3.5 h-3.5" />
-            {autoTour ? 'Live Flight Tour' : 'Active Region'} · {activeState.index} / 17
+          <div className="inline-flex items-center gap-1.5 font-mono-tech text-[9.5px] sm:text-[10px] uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#C8A97E]">
+            <Compass className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+            {autoTour ? 'Live Tour' : 'Active'} · {activeState.index} / 17
           </div>
-          <div className="font-display text-3xl sm:text-4xl uppercase text-[#F4F5F6]/92 tracking-tight leading-none mt-1 drop-shadow-md">
+          <div className="font-display text-2xl sm:text-4xl uppercase text-[#F4F5F6]/92 tracking-tight leading-none mt-0.5 sm:mt-1 drop-shadow-md">
             {activeState.shortTitle}
           </div>
-          <div className="font-serif-editorial italic text-sm text-[#F4F5F6]/70 mt-0.5">
+          <div className="hidden sm:block font-serif-editorial italic text-sm text-[#F4F5F6]/70 mt-0.5">
             Next → {nextChapter.name}
           </div>
         </div>
 
-        {/* Hover spot tooltip */}
+        {/* Hover spot tooltip (desktop pointer devices) */}
         {hoveredSpot && (
-          <div className="pointer-events-none absolute top-24 left-5 z-20 max-w-[260px] border border-[#C8A97E]/50 bg-[#0B0C0E]/94 backdrop-blur-md px-4 py-3 animate-fade-up">
+          <div className="hidden lg:block pointer-events-none absolute top-24 left-5 z-20 max-w-[260px] border border-[#C8A97E]/50 bg-[#0B0C0E]/94 backdrop-blur-md px-4 py-3 animate-fade-up">
             <div className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#C8A97E]">
               {hoveredSpot.elevation} · Click to enter portal
             </div>
@@ -582,8 +582,8 @@ export function IndiaMapAtlas({
           </div>
         )}
 
-        {/* Zoom Controls */}
-        <div className="absolute right-4 bottom-4 z-20 flex flex-col border border-white/15 bg-[#0B0C0E]/88 backdrop-blur-md">
+        {/* Zoom Controls (44x44 touch targets on mobile/tablet) */}
+        <div className="absolute right-3 bottom-3 sm:right-4 sm:bottom-4 z-20 flex flex-col border border-white/15 bg-[#0B0C0E]/88 backdrop-blur-md">
           <button
             type="button"
             onClick={() => {
@@ -591,7 +591,7 @@ export function IndiaMapAtlas({
               setZoomDelta((z) => Math.min(2, z + 0.5));
             }}
             aria-label="Zoom in map"
-            className="w-10 h-10 flex items-center justify-center text-[#F4F5F6] hover:text-[#C8A97E] border-b border-white/10 transition-colors cursor-pointer"
+            className="w-11 h-11 sm:w-10 sm:h-10 flex items-center justify-center text-[#F4F5F6] hover:text-[#C8A97E] active:bg-white/10 border-b border-white/10 transition-colors cursor-pointer"
           >
             <Plus className="w-4 h-4" />
           </button>
@@ -599,7 +599,7 @@ export function IndiaMapAtlas({
             type="button"
             onClick={() => setZoomDelta((z) => Math.max(-1.2, z - 0.5))}
             aria-label="Zoom out map"
-            className="w-10 h-10 flex items-center justify-center text-[#F4F5F6] hover:text-[#C8A97E] border-b border-white/10 transition-colors cursor-pointer"
+            className="w-11 h-11 sm:w-10 sm:h-10 flex items-center justify-center text-[#F4F5F6] hover:text-[#C8A97E] active:bg-white/10 border-b border-white/10 transition-colors cursor-pointer"
           >
             <Minus className="w-4 h-4" />
           </button>
@@ -611,19 +611,19 @@ export function IndiaMapAtlas({
               setOverviewMode(true);
             }}
             aria-label="Show full India map"
-            className="w-10 h-10 flex items-center justify-center text-[#8E95A0] hover:text-[#C8A97E] transition-colors cursor-pointer"
+            className="w-11 h-11 sm:w-10 sm:h-10 flex items-center justify-center text-[#8E95A0] hover:text-[#C8A97E] active:bg-white/10 transition-colors cursor-pointer"
           >
             <RotateCcw className="w-4 h-4" />
           </button>
         </div>
 
         {/* Bottom telemetry */}
-        <div className="pointer-events-none absolute left-5 bottom-4 right-16 z-10 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono-tech text-[11px] uppercase tracking-[0.15em]">
+        <div className="pointer-events-none absolute left-3.5 sm:left-5 bottom-3 sm:bottom-4 right-16 z-10 flex flex-wrap items-center gap-x-3 gap-y-0.5 font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.15em]">
           <span className="text-[#8E95A0]">
             Alt <span className="text-[#F4F5F6] font-medium">{activeState.altitude}</span>
           </span>
-          <span className="text-white/25">·</span>
-          <span className="text-[#8E95A0]">
+          <span className="hidden sm:inline text-white/25">·</span>
+          <span className="hidden sm:inline text-[#8E95A0]">
             Season <span className="text-[#F4F5F6] font-medium">{activeState.bestSeason}</span>
           </span>
           <span className="text-white/25">·</span>
@@ -633,8 +633,8 @@ export function IndiaMapAtlas({
         </div>
       </div>
 
-      {/* Pin quick-bar */}
-      <div className="relative z-10 px-5 py-3.5 border-t border-white/[0.08] bg-[#0B0C0E]/90 flex items-center gap-2 overflow-x-auto no-scrollbar">
+      {/* Pin quick-bar (snap-scroll touch pills) */}
+      <div className="relative z-10 px-3.5 sm:px-5 py-3 border-t border-white/[0.08] bg-[#0B0C0E]/90 flex items-center gap-2 overflow-x-auto no-scrollbar snap-x snap-mandatory">
         <span className="font-cinzel text-[10px] uppercase tracking-[0.18em] text-[#C8A97E] whitespace-nowrap shrink-0 mr-1">
           Pins:
         </span>
@@ -645,7 +645,7 @@ export function IndiaMapAtlas({
             onClick={() => onOpenPortal(activeState, spot)}
             onMouseEnter={() => setHoveredSpot(spot)}
             onMouseLeave={() => setHoveredSpot(null)}
-            className="px-3 py-1.5 text-xs font-medium text-[#F4F5F6] border border-white/14 hover:border-[#C8A97E] hover:text-[#C8A97E] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="px-3.5 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 snap-start text-xs font-medium text-[#F4F5F6] border border-white/15 bg-white/[0.03] hover:border-[#C8A97E] hover:text-[#C8A97E] active:bg-white/10 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             {spot.name}
           </button>
